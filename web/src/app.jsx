@@ -1,53 +1,32 @@
-// App — mounts the design canvas with five artboards.
+// Cairn — Public Discovery & Search.
+// Each variant is a standalone, viewport-filling page; URL hash picks one.
+
+const DISCOVERY_VARIANTS = [
+  { id: "editorial", short: "Editorial Index", label: "01 · Editorial Index",         component: () => <V1Editorial /> },
+  { id: "atlas",     short: "Atlas Map",       label: "02 · Atlas Map",               component: () => <V2Atlas /> },
+  { id: "ask",       short: "Ask",             label: "03 · Ask (semantic NL query)", component: () => <V3Ask /> },
+  { id: "compare",   short: "Compare",         label: "04 · Compare",                 component: () => <V4Compare /> },
+  { id: "trails",    short: "Trails",          label: "05 · Trails (saved & watch)",  component: () => <V5Saved /> },
+];
 
 const App = () => {
-  const [t, setTweak] = useTweaks(/*EDITMODE-BEGIN*/{
-    "theme": "light"
-  }/*EDITMODE-END*/);
-
-  // apply theme globally to the inner canvas content
-  React.useEffect(() => {
-    const els = document.querySelectorAll(".cairn-app");
-    els.forEach(el => el.setAttribute("data-theme", t.theme));
-  });
+  const [variantId, setVariantId] = useHashRoute(DISCOVERY_VARIANTS, DISCOVERY_VARIANTS[0].id);
+  const [theme, setTheme] = useTheme();
+  const Variant = (DISCOVERY_VARIANTS.find(v => v.id === variantId) || DISCOVERY_VARIANTS[0]).component;
 
   return (
     <>
-      <DesignCanvas>
-        <DCSection id="discovery" title="Cairn — Public Discovery & Search"
-          subtitle="A friendlier GitHub alternative · five directions for the discovery surface · semantic search, trust ledger, code-shape mini-graphs, activity sparklines, atlas clustering">
-
-          <DCArtboard id="v1" label="01 · Editorial Index" width={1440} height={1180}>
-            <V1Editorial />
-          </DCArtboard>
-
-          <DCArtboard id="v2" label="02 · Atlas Map" width={1440} height={1180}>
-            <V2Atlas />
-          </DCArtboard>
-
-          <DCArtboard id="v3" label="03 · Ask (semantic)" width={1440} height={1180}>
-            <V3Ask />
-          </DCArtboard>
-
-          <DCArtboard id="v4" label="04 · Compare drawer" width={1440} height={1180}>
-            <V4Compare />
-          </DCArtboard>
-
-          <DCArtboard id="v5" label="05 · Trails (saved & watch)" width={1440} height={1180}>
-            <V5Saved />
-          </DCArtboard>
-        </DCSection>
-      </DesignCanvas>
-
-      <TweaksPanel title="Tweaks">
-        <TweakSection label="Theme" />
-        <TweakRadio
-          label="Mode"
-          value={t.theme}
-          options={["light", "dark"]}
-          onChange={v => setTweak("theme", v)}
-        />
-      </TweaksPanel>
+      <main className="surface-page">
+        <Variant />
+      </main>
+      <SiteShell
+        surfaceLabel="Discovery"
+        variants={DISCOVERY_VARIANTS}
+        activeId={variantId}
+        onSelect={setVariantId}
+        theme={theme}
+        setTheme={setTheme}
+      />
     </>
   );
 };

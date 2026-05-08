@@ -6,8 +6,11 @@
   <title>Cairn — Login & step-up auth</title>
   <link rel="stylesheet" href="src/tokens.css" />
   <style>
-    html, body { margin: 0; padding: 0; background: #f0eee9; }
-    #auth-root { width: 100%; height: 100vh; }
+    html, body { margin: 0; padding: 0; background: #FAF7F2; }
+    body[data-theme="dark"] { background: #14110D; }
+    #auth-root { width: 100%; min-height: 100vh; }
+    .surface-page { display: block; min-height: 100vh; overflow-x: auto; }
+    .surface-page > .cairn-app { margin: 0 auto; }
   </style>
   <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -16,8 +19,7 @@
 <body>
   <div id="auth-root"></div>
 
-  <script type="text/babel" src="design-canvas.jsx"></script>
-  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="src/site-shell.jsx"></script>
   <script type="text/babel" src="src/primitives.jsx"></script>
   <script type="text/babel" src="src/auth-primitives.jsx"></script>
   <script type="text/babel" src="src/auth-v1.jsx"></script>

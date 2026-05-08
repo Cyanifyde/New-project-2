@@ -107,3 +107,135 @@
 
 /* small tabular numbers in stats */
 .cairn-app .tnum { font-variant-numeric: tabular-nums; }
+
+/* ─────────────────────────────────────────────────────────────
+   Site shell — the floating bottom-center dock used on every
+   standalone surface page (Discovery, Auth, Inbox, Profile,
+   Project, Room). It exposes home + variant tabs + theme
+   toggle without competing with each surface's own internal
+   navigation.
+   ───────────────────────────────────────────────────────────── */
+.site-shell {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: color-mix(in oklab, #FAF7F2 92%, transparent);
+  border: 1px solid #E2DBCB;
+  border-radius: 999px;
+  box-shadow: 0 12px 36px -16px rgba(60, 40, 20, .28),
+              0 1px 0 rgba(255, 255, 255, .6) inset;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--font-body);
+  color: var(--ink);
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+}
+[data-theme="dark"] .site-shell,
+.site-shell[data-theme="dark"] {
+  background: color-mix(in oklab, #1B1814 88%, transparent);
+  border-color: #3F3A30;
+  box-shadow: 0 12px 36px -16px rgba(0, 0, 0, .6),
+              0 1px 0 rgba(255, 255, 255, .04) inset;
+  color: #F2EDE3;
+}
+
+.site-shell__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .12s, color .12s;
+  flex: 0 0 auto;
+}
+.site-shell__btn:hover { background: rgba(0, 0, 0, .06); }
+[data-theme="dark"] .site-shell__btn:hover,
+.site-shell[data-theme="dark"] .site-shell__btn:hover { background: rgba(255, 255, 255, .08); }
+
+.site-shell__divider {
+  width: 1px;
+  height: 18px;
+  background: currentColor;
+  opacity: .15;
+  flex: 0 0 auto;
+}
+
+.site-shell__surface {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: .55;
+  padding: 0 8px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.site-shell__variants {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .04);
+  flex-wrap: wrap;
+  max-width: calc(100vw - 220px);
+  overflow: hidden;
+}
+[data-theme="dark"] .site-shell__variants,
+.site-shell[data-theme="dark"] .site-shell__variants {
+  background: rgba(255, 255, 255, .05);
+}
+
+.site-shell__pill {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: inherit;
+  opacity: .65;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: -0.005em;
+  transition: background .12s, opacity .12s, color .12s;
+}
+.site-shell__pill:hover { opacity: 1; }
+.site-shell__pill--active {
+  opacity: 1;
+  color: #FAF7F2;
+  background: #1A1A1A;
+}
+[data-theme="dark"] .site-shell__pill--active,
+.site-shell[data-theme="dark"] .site-shell__pill--active {
+  color: #1A1A1A;
+  background: #F2EDE3;
+}
+
+@media (max-width: 760px) {
+  .site-shell {
+    bottom: 8px;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .site-shell__surface { display: none; }
+  .site-shell__variants { max-width: calc(100vw - 120px); }
+  .site-shell__pill { padding: 5px 9px; font-size: 11px; }
+}
