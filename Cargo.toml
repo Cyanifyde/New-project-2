@@ -1,0 +1,17 @@
+[package]
+name = "federated-devnet-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.76"
+description = "Rust backend core for a federated AI-native developer network (non-UI implementation)."
+license = "Apache-2.0"
+
+[lib]
+name = "federated_devnet_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fdnctl"
+path = "src/bin/fdnctl.rs"
+
+[dependencies]
