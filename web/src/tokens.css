@@ -1,0 +1,109 @@
+/* Cairn — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Light (default) */
+  --bg: #FAF7F2;
+  --bg-2: #F4EFE6;
+  --bg-3: #ECE6D9;
+  --ink: #1A1A1A;
+  --ink-2: #3A3530;
+  --mute: #6B6357;
+  --mute-2: #8F877A;
+  --line: #E2DBCB;
+  --line-2: #CFC6B2;
+  --paper: #FFFFFF;
+  --terra: #D97757;
+  --terra-2: #B85A3B;
+  --sage: #5B6A4E;
+  --sage-2: #41513A;
+  --sky: #6B8DA8;
+  --gold: #C99B3F;
+  --plum: #8B5A6B;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #14110D;
+  --bg-2: #1B1814;
+  --bg-3: #221E18;
+  --ink: #F2EDE3;
+  --ink-2: #DCD4C5;
+  --mute: #9C9281;
+  --mute-2: #6E6555;
+  --line: #2C2820;
+  --line-2: #3F3A30;
+  --paper: #1B1814;
+  --terra: #E8896C;
+  --terra-2: #D97757;
+  --sage: #8FA078;
+  --sage-2: #B7C7A1;
+  --sky: #8AAAC2;
+  --gold: #DBB65C;
+  --plum: #B68095;
+}
+
+.cairn-app, .cairn-app * { box-sizing: border-box; }
+.cairn-app {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.005em;
+}
+.cairn-app .display { font-family: var(--font-display); letter-spacing: -0.022em; }
+.cairn-app .mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; }
+
+/* utility ish */
+.cairn-app .hairline { border: 1px solid var(--line); }
+.cairn-app .hairline-b { border-bottom: 1px solid var(--line); }
+.cairn-app .hairline-t { border-top: 1px solid var(--line); }
+.cairn-app .hairline-r { border-right: 1px solid var(--line); }
+.cairn-app .hairline-l { border-left: 1px solid var(--line); }
+
+/* scrollbars off inside artboards */
+.cairn-app *::-webkit-scrollbar { display: none; }
+.cairn-app * { scrollbar-width: none; }
+
+/* small focus + button reset */
+.cairn-app button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.cairn-app input, .cairn-app textarea { font: inherit; color: inherit; background: transparent; border: 0; outline: 0; }
+
+/* badges + chips */
+.cairn-app .chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: 999px;
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  border: 1px solid var(--line); color: var(--ink-2);
+  background: var(--paper);
+  white-space: nowrap;
+}
+.cairn-app .chip.terra { color: var(--terra-2); border-color: color-mix(in oklab, var(--terra) 40%, var(--line)); background: color-mix(in oklab, var(--terra) 8%, var(--paper)); }
+.cairn-app .chip.sage { color: var(--sage-2); border-color: color-mix(in oklab, var(--sage) 40%, var(--line)); background: color-mix(in oklab, var(--sage) 8%, var(--paper)); }
+.cairn-app .chip.ghost { color: var(--mute); background: transparent; }
+.cairn-app .chip .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+
+[data-theme="dark"] .cairn-app .chip { background: color-mix(in oklab, var(--paper) 80%, var(--bg)); }
+
+/* card */
+.cairn-app .card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.cairn-app .card.flat { background: transparent; }
+
+/* link-y */
+.cairn-app .lnk { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--line-2); }
+.cairn-app .lnk:hover { border-bottom-color: var(--terra); color: var(--terra-2); }
+
+/* small tabular numbers in stats */
+.cairn-app .tnum { font-variant-numeric: tabular-nums; }

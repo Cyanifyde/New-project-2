@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cairn — A friendlier GitHub alternative</title>
+  <link rel="stylesheet" href="src/tokens.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--bg); min-height: 100vh; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.005em;
+    }
+    .display { font-family: var(--font-display); letter-spacing: -0.022em; }
+    .mono { font-family: var(--font-mono); }
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 32px 96px;
+    }
+    header.hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand b {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 22px;
+    }
+    .meta {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--mute);
+    }
+    .meta .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .meta .chip .dot {
+      width: 6px; height: 6px; border-radius: 999px;
+      background: var(--sage);
+    }
+    .toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink-2);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .toggle:hover { border-color: var(--terra); color: var(--terra-2); }
+
+    .lead {
+      margin: 56px 0 14px;
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+    .lead em {
+      font-style: normal;
+      color: var(--terra-2);
+    }
+    .sub {
+      max-width: 720px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      margin: 0 0 40px;
+    }
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 22px 0 8px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 60px;
+    }
+    .principle .label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+      margin-bottom: 6px;
+    }
+    .principle .v {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    a.surface {
+      display: block;
+      padding: 26px 28px 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color .15s, transform .15s, box-shadow .15s;
+    }
+    a.surface:hover {
+      border-color: var(--terra);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -16px rgba(60,40,20,.18);
+    }
+    .surface .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .surface .num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--mute);
+      letter-spacing: 0.02em;
+    }
+    .surface .arrow {
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      background: var(--bg-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-2);
+      transition: background .15s, color .15s;
+    }
+    a.surface:hover .arrow {
+      background: var(--terra);
+      color: #fff;
+    }
+    .surface h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .surface p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      margin: 0 0 16px;
+    }
+    .surface .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .surface .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--bg-2);
+      color: var(--mute);
+      border: 1px solid var(--line);
+    }
+    .surface .pill.active {
+      color: var(--terra-2);
+      border-color: color-mix(in oklab, var(--terra) 40%, var(--line));
+      background: color-mix(in oklab, var(--terra) 8%, var(--paper));
+    }
+
+    footer.foot {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 32px;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--mute);
+    }
+    footer.foot b { color: var(--ink-2); font-weight: 600; }
+    footer.foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dotted var(--line-2); }
+    footer.foot a:hover { color: var(--terra-2); border-bottom-color: var(--terra); }
+
+    @media (max-width: 720px) {
+      .lead { font-size: 38px; }
+      .principles { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="page">
+    <header class="hero">
+      <span class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="20" rx="9" ry="2.2" fill="var(--ink)" opacity=".09"/>
+          <path d="M5 18 Q5 13 12 13 Q19 13 19 18 Z" fill="var(--terra)"/>
+          <path d="M7 13 Q7 8 12 8 Q17 8 17 13 Z" fill="var(--sage)"/>
+          <path d="M9.2 8 Q9.2 4 12 4 Q14.8 4 14.8 8 Z" fill="var(--ink)"/>
+        </svg>
+        <b>cairn</b>
+      </span>
+      <div class="meta">
+        <span class="chip"><span class="dot"></span> design system: Cairn v0.1</span>
+        <button class="toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <h1 class="lead">A friendlier <em>GitHub alternative</em>, designed as six interlocking surfaces.</h1>
+    <p class="sub">
+      Cairn is a federated, AI-native developer network. The interface is built around warm, navigational metaphors —
+      stones marking a path, atlases of clusters, signed receipts after every step-up. Each surface below ships with
+      multiple directions on a design canvas: open one, scroll, and try the light/dark theme tweak.
+    </p>
+
+    <section class="principles">
+      <div class="principle"><div class="label">Brand</div><div class="v">Cairn — a stack of stones marking a path</div></div>
+      <div class="principle"><div class="label">Palette</div><div class="v">Cream, ink, terracotta, sage</div></div>
+      <div class="principle"><div class="label">Type</div><div class="v">Space Grotesk · Manrope · JetBrains Mono</div></div>
+      <div class="principle"><div class="label">Theme</div><div class="v">Light + dark, system tokens</div></div>
+    </section>
+
+    <div class="grid">
+      <a class="surface" href="Discovery.html">
+        <div class="row">
+          <span class="num">01 · Public discovery</span>
+          <span class="arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <h2>Discovery &amp; Search</h2>
+        <p>Dense search surface for repos, docs, packages, marketplace listings, people, and orgs — with trust labels, ranking reasons, and live activity sparklines.</p>
+        <div class="pills">
+          <span class="pill active">Editorial Index</span>
+          <span class="pill active">Atlas Map</span>
+          <span class="pill active">Ask</span>
+          <span class="pill active">Compare</span>
+          <span class="pill active">Trails</span>
+        </div>
+      </a>
+
+      <a class="surface" href="Login%20%26%20Step-up.html">
+        <div class="row">
+          <span class="num">02 · Login + step-up</span>
+          <span class="arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <h2>Login &amp; Step-up Auth</h2>
+        <p>Passkey-first sign-in plus the same shell for sensitive-action confirmation, recovery, device approval, and session-warning lock screens. Every step-up ends in a signed receipt.</p>
+        <div class="pills">
+          <span class="pill active">Sign in</span>
+          <span class="pill active">Approve device</span>
+          <span class="pill active">Transfer org</span>
+          <span class="pill active">Add SSH key</span>
+          <span class="pill active">Recovery</span>
+          <span class="pill active">Session lock</span>
+        </div>
+      </a>
+
+      <a class="surface" href="Inbox.html">
+        <div class="row">
+          <span class="num">03 · Personal dashboard</span>
+          <span class="arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <h2>Inbox &amp; Triage</h2>
+        <p>An actionable work queue: review requests, CI failures, mentions, governance approvals, marketplace disputes, node incidents — keyboard-first with focus mode and auto-grouped clusters.</p>
+        <div class="pills">
+          <span class="pill active">Triage queue</span>
+          <span class="pill active">Clusters</span>
+          <span class="pill active">Bulk triage</span>
+          <span class="pill active">Focus mode</span>
+          <span class="pill active">Inbox zero</span>
+          <span class="pill active">Workbench</span>
+        </div>
+      </a>
+
+      <a class="surface" href="Profile.html">
+        <div class="row">
+          <span class="num">04 · Profile / trust card</span>
+          <span class="arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <h2>Profile &amp; Trust</h2>
+        <p>Passport-style identity pages for humans, organizations, AI agents, vendors, runners, and node operators — verified links, signing keys, reputation breakdown, signed receipts feed.</p>
+        <div class="pills">
+          <span class="pill active">Human</span>
+          <span class="pill active">Organization</span>
+          <span class="pill active">AI agent</span>
+          <span class="pill active">Vendor</span>
+          <span class="pill active">Runner</span>
+          <span class="pill active">Node operator</span>
+        </div>
+      </a>
+
+      <a class="surface" href="Project.html">
+        <div class="row">
+          <span class="num">05 · Project overview</span>
+          <span class="arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <h2>Project Atlas</h2>
+        <p>Cartographic dashboard with custody status, health tiles, maintainers, contribution prompts, active rooms, patch stacks, releases, docs, governance, and signed receipts ribbon.</p>
+        <div class="pills">
+          <span class="pill active">Public visitor</span>
+          <span class="pill active">Steward</span>
+          <span class="pill active">Patch-stack</span>
+          <span class="pill active">Editorial</span>
+          <span class="pill active">Returning</span>
+          <span class="pill active">Compact</span>
+        </div>
+      </a>
+
+      <a class="surface" href="Room.html">
+        <div class="row">
+          <span class="num">06 · Room / chat</span>
+          <span class="arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+        <h2>Room &amp; Chat Workspace</h2>
+        <p>Realtime project rooms with threads, pinned context, presence, agent mentions with receipt cards, live cursors, and a topic-river layout. Voice/screen huddle bar when active.</p>
+        <div class="pills">
+          <span class="pill active">Firehose</span>
+          <span class="pill active">Mod view</span>
+          <span class="pill active">Visitor</span>
+          <span class="pill active">Huddle</span>
+          <span class="pill active">Threads</span>
+          <span class="pill active">Cursors</span>
+          <span class="pill active">Agents</span>
+          <span class="pill active">River</span>
+        </div>
+      </a>
+    </div>
+
+    <footer class="foot">
+      <span><b>Cairn</b> · a federated AI-native developer network</span>
+      <span>Designed in HTML/CSS/JS · React 18 + Babel standalone</span>
+      <a href="Room-print.html">print sheet</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = 'cairn-theme';
+      var btn = document.getElementById('themeToggle');
+      var lbl = document.getElementById('themeLabel');
+      function apply(theme) {
+        document.body.setAttribute('data-theme', theme);
+        try { localStorage.setItem(KEY, theme); } catch (e) {}
+        lbl.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+      var saved = 'light';
+      try { saved = localStorage.getItem(KEY) || 'light'; } catch (e) {}
+      apply(saved);
+      btn.addEventListener('click', function () {
+        var current = document.body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        apply(current === 'dark' ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>
